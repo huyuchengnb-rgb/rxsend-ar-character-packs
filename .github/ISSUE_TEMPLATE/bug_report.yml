@@ -1,0 +1,72 @@
+name: 模型与游戏内异常反馈
+description: 反馈美化包安装冲突、动作错位、死亡布娃娃异常、贴图紫黑格或服内表现问题
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢反馈！提交前请先确认已彻底退出并重启 Garry's Mod，且 `garrysmod/addons/` 内未残留同一 AR 角色的旧版美化包。
+
+  - type: dropdown
+    id: pack
+    attributes:
+      label: 涉及哪个美化包
+      options:
+        - AR 急袭 · DeepSeek 大肥鱼 (deepseek-ar-range.zip)
+        - AR 突击 · GPT 娘 (gpt-ar-assault.zip)
+        - AR 死射 · Claude 娘 (claude-ar-deadshot-v4.zip)
+        - AR 雷暴 · Gemini 娘 (gemini-ar-thunder-bodyform.zip)
+        - 多个美化包 / 安装脚本问题
+    validations:
+      required: true
+
+  - type: input
+    id: release_version
+    attributes:
+      label: 发布版本
+      placeholder: 例如 v1.0.0
+      value: v1.0.0
+    validations:
+      required: true
+
+  - type: dropdown
+    id: environment
+    attributes:
+      label: 复现环境
+      options:
+        - RXSend / MIO 在线服务器
+        - 本机 Garry's Mod 单人 / 局域网测试
+        - 安装或校验阶段（尚未进游戏）
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: symptoms
+    attributes:
+      label: 异常现象（可多选）
+      options:
+        - label: 模型未生效（仍显示原版 AR 机器人）
+        - label: 紫黑格贴图 / ERROR 模型
+        - label: 站立、移动、下蹲或持枪动作错位 / 穿模
+        - label: 死亡布娃娃（尸体）拉伸、折叠或接缝异常
+        - label: 尸体搜刮、视角或光照异常
+        - label: 安装脚本报错
+
+  - type: textarea
+    id: description
+    attributes:
+      label: 详细描述与复现步骤
+      description: 请说明使用的武器、动作（站立/蹲下/换弹/死亡）、复现频率，并尽量粘贴游戏内截图。
+      placeholder: 例如：在 RXSend 服务器扮演 AR 死射，手持某武器下蹲时出现……
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: 自查清单
+      options:
+        - label: 已确认订阅 RXSEND Breach Characters 与 Breach Animations
+        - label: 已移出同一 AR 角色的旧版替换文件夹或 GMA
+        - label: 已核对下载包的 SHA-256 或确认压缩包解压完整
