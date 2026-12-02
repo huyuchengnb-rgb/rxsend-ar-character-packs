@@ -1,10 +1,11 @@
 ﻿#Requires -Version 5.1
 <#
 .SYNOPSIS
-    校验 RXSend / MIO AR 机器人美化包发布压缩包的完整性和零冲突状态。
+    校验 RXSend / MIO AR 机器人美化包在架发布压缩包的完整性和零冲突状态。
 .DESCRIPTION
-    核对本地目录中的四个美化包 ZIP 与 SHA256SUMS.txt，检查归档完整性、addon.json、
+    核对本地目录中的在架三个美化包 ZIP 与 SHA256SUMS.txt，检查归档完整性、addon.json、
     目标模型文件组（.mdl/.vvd/.dx90.vtx/.dx80.vtx/.phy）以及跨包路径冲突。
+    （注：原 Gemini 娘 AR 雷暴美化包已标为次品并从 Release 下架。）
 .EXAMPLE
     powershell -ExecutionPolicy Bypass -File .\scripts\verify-release.ps1 -Dir "D:\Downloads\ar-packs"
 #>
@@ -24,10 +25,13 @@ $ErrorActionPreference = "Stop"
 Add-Type -AssemblyName System.IO.Compression.FileSystem
 
 $ExpectedPacks = @(
-    @{ Zip = "deepseek-ar-range.zip";          TargetMdl = "models/rx_mio/lapupu/andersonrobotics/falcon_range.mdl";   Label = "AR 急袭 · DeepSeek 大肥鱼" },
-    @{ Zip = "gpt-ar-assault.zip";             TargetMdl = "models/rx_mio/lapupu/andersonrobotics/falcon_assault.mdl"; Label = "AR 突击 · GPT 娘" },
-    @{ Zip = "claude-ar-deadshot-v4.zip";      TargetMdl = "models/rx_mio/lapupu/andersonrobotics/falcon_elite.mdl";   Label = "AR 死射 · Claude 娘" },
-    @{ Zip = "gemini-ar-thunder-bodyform.zip"; TargetMdl = "models/rx_mio/lapupu/andersonrobotics/falcon_heavy.mdl";   Label = "AR 雷暴 · Gemini 娘" }
+    @{ Zip = "deepseek-ar-range.zip";     TargetMdl = "models/rx_mio/lapupu/andersonrobotics/falcon_range.mdl";   Label = "AR 急袭 · DeepSeek 大肥鱼" },
+    @{ Zip = "gpt-ar-assault.zip";        TargetMdl = "models/rx_mio/lapupu/andersonrobotics/falcon_assault.mdl"; Label = "AR 突击 · GPT 娘" },
+    @{ Zip = "claude-ar-deadshot-v4.zip"; TargetMdl = "models/rx_mio/lapupu/andersonrobotics/falcon_elite.mdl";   Label = "AR 死射 · Claude 娘" }
+)
+
+$DeprecatedZips = @(
+    @{ Zip = "gemini-ar-thunder-bodyform.zip"; Label = "AR 雷暴 · Gemini 娘（次品 · 已下架）" }
 )
 
 $RequiredExts = @(".mdl", ".vvd", ".dx90.vtx", ".dx80.vtx", ".phy")
@@ -35,6 +39,13 @@ $RequiredExts = @(".mdl", ".vvd", ".dx90.vtx", ".dx80.vtx", ".phy")
 $ResolvedDir = (Resolve-Path -LiteralPath $Dir).Path
 if ([string]::IsNullOrWhiteSpace($SumsFile)) {
     $SumsFile = Join-Path $ResolvedDir "SHA256SUMS.txt"
+}
+
+foreach ($dep in $DeprecatedZips) {
+    $depPath = Join-Path $ResolvedDir $dep.Zip
+    if (Test-Path -LiteralPath $depPath) {
+        Write-Host "[WARN] 检测到已下架次品包：$($dep.Zip) ($($dep.Label))，建议删除，勿继续分发或安装。" -ForegroundColor Yellow
+    }
 }
 
 $ExpectedHashes = @{}
@@ -87,7 +98,6 @@ foreach ($pack in $ExpectedPacks) {
         $zip = [System.IO.Compression.ZipFile]::OpenRead($zipPath)
         $files = @($zip.Entries | Where-Object { $_.FullName -notmatch '/$' })
 
-        # 查找包含 models/ 的 addon 根目录
         $addonRoots = @(
             $files | ForEach-Object {
                 $norm = $_.FullName.Replace('\', '/')
@@ -173,5 +183,5 @@ if ($HasError) {
     exit 1
 }
 
-Write-Host "全部校验通过！" -ForegroundColor Green
+Write-Host "全部在架发布包校验通过！" -ForegroundColor Green
 exit 0

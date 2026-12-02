@@ -16,7 +16,7 @@ body:
         - AR 急袭 · DeepSeek 大肥鱼 (deepseek-ar-range.zip)
         - AR 突击 · GPT 娘 (gpt-ar-assault.zip)
         - AR 死射 · Claude 娘 (claude-ar-deadshot-v4.zip)
-        - AR 雷暴 · Gemini 娘 (gemini-ar-thunder-bodyform.zip)
+        - AR 雷暴 · Gemini 娘（次品 · 已下架）
         - 多个美化包 / 安装脚本问题
     validations:
       required: true

@@ -5,16 +5,17 @@
 .DESCRIPTION
     自动定位 Steam 下的 GarrysMod\garrysmod\addons 目录，支持从 GitHub Releases 下载或读取本地
     ZIP 包，自动核对 SHA-256、扫描同路径旧美化冲突，并按正确目录层级解压（避免多层嵌套）。
+    原 Gemini 娘（AR 雷暴）美化包已标为次品并从 GitHub 下架，本脚本已停止其安装，但保留卸载与检测支持。
 .EXAMPLE
     powershell -ExecutionPolicy Bypass -File .\scripts\install-ar-packs.ps1
 .EXAMPLE
     powershell -ExecutionPolicy Bypass -File .\scripts\install-ar-packs.ps1 -Packs all
 .EXAMPLE
-    powershell -ExecutionPolicy Bypass -File .\scripts\install-ar-packs.ps1 -Packs claude,gemini
+    powershell -ExecutionPolicy Bypass -File .\scripts\install-ar-packs.ps1 -Packs claude,deepseek
 .EXAMPLE
     powershell -ExecutionPolicy Bypass -File .\scripts\install-ar-packs.ps1 -CheckConflicts
 .EXAMPLE
-    powershell -ExecutionPolicy Bypass -File .\scripts\install-ar-packs.ps1 -Packs all -Uninstall
+    powershell -ExecutionPolicy Bypass -File .\scripts\install-ar-packs.ps1 -Packs gemini -Uninstall
 #>
 
 [CmdletBinding()]
@@ -51,6 +52,7 @@ $Catalog = @(
         Zip         = "deepseek-ar-range.zip"
         AddonFolder = "deepseek娘替换ar急袭"
         TargetMdl   = "models\rx_mio\lapupu\andersonrobotics\falcon_range.mdl"
+        Defective   = $false
     },
     [PSCustomObject]@{
         Id          = "gpt"
@@ -59,6 +61,7 @@ $Catalog = @(
         Zip         = "gpt-ar-assault.zip"
         AddonFolder = "gpt娘替换AR突击"
         TargetMdl   = "models\rx_mio\lapupu\andersonrobotics\falcon_assault.mdl"
+        Defective   = $false
     },
     [PSCustomObject]@{
         Id          = "claude"
@@ -67,16 +70,20 @@ $Catalog = @(
         Zip         = "claude-ar-deadshot-v4.zip"
         AddonFolder = "ar死射（不是区）Claude娘模型替换"
         TargetMdl   = "models\rx_mio\lapupu\andersonrobotics\falcon_elite.mdl"
+        Defective   = $false
     },
     [PSCustomObject]@{
         Id          = "gemini"
         Role        = "AR 雷暴"
-        Name        = "Gemini 娘（身形修正版）"
+        Name        = "Gemini 娘（次品 · 已下架）"
         Zip         = "gemini-ar-thunder-bodyform.zip"
         AddonFolder = "Gemini AR Heavy Optimized"
         TargetMdl   = "models\rx_mio\lapupu\andersonrobotics\falcon_heavy.mdl"
+        Defective   = $true
     }
 )
+
+$ActiveCatalog = @($Catalog | Where-Object { -not $_.Defective })
 
 function Find-GModAddonsDir {
     $candidates = New-Object System.Collections.Generic.List[string]
@@ -149,6 +156,7 @@ function Find-TargetConflicts([string]$AddonsPath, [object[]]$SelectedItems) {
                     FullPath    = $d.FullName
                     TargetMdl   = $item.TargetMdl
                     IsCurrent   = $isOwn
+                    IsDefective = $item.Defective
                 }
             }
         }
@@ -156,7 +164,8 @@ function Find-TargetConflicts([string]$AddonsPath, [object[]]$SelectedItems) {
     return $results
 }
 
-function Resolve-SelectedPacks([string[]]$RawPacks) {
+function Resolve-SelectedPacks([string[]]$RawPacks, [bool]$IsUninstallMode) {
+    $menuList = if ($IsUninstallMode) { $Catalog } else { $ActiveCatalog }
     $tokens = @()
     foreach ($p in $RawPacks) {
         if (-not [string]::IsNullOrWhiteSpace($p)) {
@@ -166,11 +175,15 @@ function Resolve-SelectedPacks([string[]]$RawPacks) {
 
     if ($tokens.Count -eq 0) {
         Write-Host ""
-        Write-Host "请选择要操作的美化包：" -ForegroundColor Cyan
-        for ($i = 0; $i -lt $Catalog.Count; $i++) {
-            Write-Host ("  [{0}] {1} -> {2}" -f ($i + 1), $Catalog[$i].Role, $Catalog[$i].Name)
+        if ($IsUninstallMode) {
+            Write-Host "请选择要卸载的美化包：" -ForegroundColor Cyan
+        } else {
+            Write-Host "请选择要安装的在架美化包（Gemini 娘 AR 雷暴已标为次品下架）：" -ForegroundColor Cyan
         }
-        Write-Host "  [A] 全部 4 款"
+        for ($i = 0; $i -lt $menuList.Count; $i++) {
+            Write-Host ("  [{0}] {1} -> {2}" -f ($i + 1), $menuList[$i].Role, $menuList[$i].Name)
+        }
+        Write-Host ("  [A] 全部 {0} 款" -f $menuList.Count)
         Write-Host "  [Q] 退出"
         $choice = Read-Host "输入编号（可多选，如 1,3 或 A）"
         if ([string]::IsNullOrWhiteSpace($choice) -or $choice.Trim().ToUpperInvariant() -eq "Q") {
@@ -184,16 +197,23 @@ function Resolve-SelectedPacks([string[]]$RawPacks) {
     foreach ($t in $tokens) {
         $norm = $t.Trim().ToLowerInvariant()
         if ($norm -eq "all" -or $norm -eq "a") {
-            return @($Catalog)
+            return @($menuList)
         }
-        if ($norm -match '^[1-4]$') {
-            $item = $Catalog[[int]$norm - 1]
-            if ($seenIds.Add($item.Id)) { $selected += $item }
-            continue
+        if ($norm -match '^[1-9]$') {
+            $idx = [int]$norm - 1
+            if ($idx -ge 0 -and $idx -lt $menuList.Count) {
+                $item = $menuList[$idx]
+                if ($seenIds.Add($item.Id)) { $selected += $item }
+                continue
+            }
+            throw "编号超出范围：$t（可选 1-$($menuList.Count) 或 A）"
         }
         $match = $Catalog | Where-Object { $_.Id -eq $norm } | Select-Object -First 1
         if ($null -eq $match) {
-            throw "未知的美化包标识：$t（可选：deepseek, gpt, claude, gemini, all）"
+            throw "未知的美化包标识：$t（在架可选：deepseek, gpt, claude, all；卸载额外支持 gemini）"
+        }
+        if ((-not $IsUninstallMode) -and $match.Defective) {
+            throw "$($match.Role) -> $($match.Name) 已被标为次品并从 GitHub 下架，无法安装。如需卸载此前安装的版本，请附加 -Uninstall。"
         }
         if ($seenIds.Add($match.Id)) { $selected += $match }
     }
@@ -271,8 +291,16 @@ if ($CheckConflicts) {
         Write-Host "  [OK] 当前 addons 目录中未发现替换 AR 急袭/突击/死射/雷暴的解包文件夹。" -ForegroundColor Green
     } else {
         foreach ($f in $found) {
-            $tagLabel = if ($f.IsCurrent) { "[本合集]" } else { "[潜在冲突/旧包]" }
-            $color = if ($f.IsCurrent) { "Cyan" } else { "Yellow" }
+            if ($f.IsCurrent -and $f.IsDefective) {
+                $tagLabel = "[次品/已下架，建议卸载]"
+                $color = "Red"
+            } elseif ($f.IsCurrent) {
+                $tagLabel = "[本合集]"
+                $color = "Cyan"
+            } else {
+                $tagLabel = "[潜在冲突/旧包]"
+                $color = "Yellow"
+            }
             Write-Host ("  {0} {1} -> {2} ({3})" -f $tagLabel, $f.Role, $f.FolderName, $f.TargetMdl) -ForegroundColor $color
         }
         Write-Host ""
@@ -286,7 +314,7 @@ if ((Test-GModRunning) -and (-not $Force)) {
     exit 1
 }
 
-$Selected = @(Resolve-SelectedPacks -RawPacks $Packs)
+$Selected = @(Resolve-SelectedPacks -RawPacks $Packs -IsUninstallMode ([bool]$Uninstall))
 if ($Selected.Count -eq 0) {
     Write-Host "未选择任何美化包，已退出。" -ForegroundColor Yellow
     exit 0

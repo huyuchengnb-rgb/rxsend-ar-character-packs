@@ -8,12 +8,12 @@
 
 ## 1. 上游角色设定与供体模型
 
-| 本合集角色 | 对应原模型 | 角色设定 / 供体模型作者 | 来源链接 | 原始许可 / 说明 | 本合集所作适配改动 |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| **DeepSeek 大肥鱼** | `falcon_range.mdl`（AR 急袭） | 供体模型：年轻果酱🥫<br>角色设定参考：哔哩哔哩用户 ZipZipPipe | [Steam Workshop #3779279684](https://steamcommunity.com/sharedfiles/filedetails/?id=3779279684) | 遵循 Steam 工坊原始发布条款 | RXSend 骨架与动作接口适配、死亡布娃娃表现修正 |
-| **GPT 娘** | `falcon_assault.mdl`（AR 突击） | 供体模型：年轻果酱🥫 | [Steam Workshop #3817142308](https://steamcommunity.com/sharedfiles/filedetails/?id=3817142308) | 遵循 Steam 工坊原始发布条款 | RXSend 骨架适配、15 物理体死亡布娃娃关节重对齐、裙摆根部固定姿态优化 |
-| **Claude 娘** | `falcon_elite.mdl`（AR 死射） | 角色设定：ZipZipPipe（胖次狐）<br>供体模型与材质：SheepyLord 等人 | [Steam Workshop #3843323597](https://steamcommunity.com/sharedfiles/filedetails/?id=3843323597) | [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/)（署名-非商业性使用） | RXSend 动作/死亡适配、原模比例与 2,082 个面部三角面及 30 表情恢复、G7 双手握持修正、70 骨骼编号恢复、V4 深蹲/跪地裙骨姿态调整 |
-| **Gemini 娘** | `falcon_heavy.mdl`（AR 雷暴） | 供体模型：ningfangtianwai-pixel | [GitHub: ai-girls-3d](https://github.com/ningfangtianwai-pixel/ai-girls-3d) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)（署名） | RXSend 重装模型适配、身形比例调整、头发与衣装距离网格（LOD）、姿态与蒙皮权重优化 |
+| 本合集角色 | 对应原模型 | 状态 | 角色设定 / 供体模型作者 | 来源链接 | 原始许可 / 说明 | 本合集所作适配改动 |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| **DeepSeek 大肥鱼** | `falcon_range.mdl`（AR 急袭） | 可用 | 供体模型：年轻果酱🥫<br>角色设定参考：哔哩哔哩用户 ZipZipPipe | [Steam Workshop #3779279684](https://steamcommunity.com/sharedfiles/filedetails/?id=3779279684) | 遵循 Steam 工坊原始发布条款 | RXSend 骨架与动作接口适配、死亡布娃娃表现修正 |
+| **GPT 娘** | `falcon_assault.mdl`（AR 突击） | 可用 | 供体模型：年轻果酱🥫 | [Steam Workshop #3817142308](https://steamcommunity.com/sharedfiles/filedetails/?id=3817142308) | 遵循 Steam 工坊原始发布条款 | RXSend 骨架适配、15 物理体死亡布娃娃关节重对齐、裙摆根部固定姿态优化 |
+| **Claude 娘** | `falcon_elite.mdl`（AR 死射） | 可用 | 角色设定：ZipZipPipe（胖次狐）<br>供体模型与材质：SheepyLord 等人 | [Steam Workshop #3843323597](https://steamcommunity.com/sharedfiles/filedetails/?id=3843323597) | [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/)（署名-非商业性使用） | RXSend 动作/死亡适配、原模比例与 2,082 个面部三角面及 30 表情恢复、G7 双手握持修正、70 骨骼编号恢复、V4 深蹲/跪地裙骨姿态调整 |
+| ~~Gemini 娘~~ | `falcon_heavy.mdl`（AR 雷暴） | **次品 · 已下架** | 供体模型：ningfangtianwai-pixel | [GitHub: ai-girls-3d](https://github.com/ningfangtianwai-pixel/ai-girls-3d) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)（署名） | 原适配包已标为次品并从本仓库 Release 下架移除（此处仅保留历史署名记录） |
 
 ---
 
