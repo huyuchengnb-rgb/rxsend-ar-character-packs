@@ -3,9 +3,9 @@
 .SYNOPSIS
     校验 RXSend / MIO AR 机器人美化包在架发布压缩包的完整性和零冲突状态。
 .DESCRIPTION
-    核对本地目录中的在架三个美化包 ZIP 与 SHA256SUMS.txt，检查归档完整性、addon.json、
+    核对本地目录中的在架四个美化包 ZIP 与 SHA256SUMS.txt，检查归档完整性、addon.json、
     目标模型文件组（.mdl/.vvd/.dx90.vtx/.dx80.vtx/.phy）以及跨包路径冲突。
-    （注：原 Gemini 娘 AR 雷暴美化包已标为次品并从 Release 下架。）
+    （注：旧版 Gemini 娘 AR 雷暴次品包 gemini-ar-thunder-bodyform.zip 已下架，仅作残留提示。）
 .EXAMPLE
     powershell -ExecutionPolicy Bypass -File .\scripts\verify-release.ps1 -Dir "D:\Downloads\ar-packs"
 #>
@@ -27,11 +27,12 @@ Add-Type -AssemblyName System.IO.Compression.FileSystem
 $ExpectedPacks = @(
     @{ Zip = "deepseek-ar-range.zip";     TargetMdl = "models/rx_mio/lapupu/andersonrobotics/falcon_range.mdl";   Label = "AR 急袭 · DeepSeek 大肥鱼" },
     @{ Zip = "gpt-ar-assault.zip";        TargetMdl = "models/rx_mio/lapupu/andersonrobotics/falcon_assault.mdl"; Label = "AR 突击 · GPT 娘" },
-    @{ Zip = "claude-ar-deadshot-v4.zip"; TargetMdl = "models/rx_mio/lapupu/andersonrobotics/falcon_elite.mdl";   Label = "AR 死射 · Claude 娘" }
+    @{ Zip = "claude-ar-deadshot-v4.zip"; TargetMdl = "models/rx_mio/lapupu/andersonrobotics/falcon_elite.mdl";   Label = "AR 死射 · Claude 娘" },
+    @{ Zip = "gemini-ar-thunder-v4.zip";  TargetMdl = "models/rx_mio/lapupu/andersonrobotics/falcon_heavy.mdl";   Label = "AR 雷暴 · Gemini 娘（V4）" }
 )
 
 $DeprecatedZips = @(
-    @{ Zip = "gemini-ar-thunder-bodyform.zip"; Label = "AR 雷暴 · Gemini 娘（次品 · 已下架）" }
+    @{ Zip = "gemini-ar-thunder-bodyform.zip"; Label = "AR 雷暴 · 旧 Gemini 娘（次品 · 已下架）" }
 )
 
 $RequiredExts = @(".mdl", ".vvd", ".dx90.vtx", ".dx80.vtx", ".phy")

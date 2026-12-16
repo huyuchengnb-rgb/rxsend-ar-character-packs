@@ -4,6 +4,37 @@
 
 ---
 
+## [v1.1.0] - 2026-12-16
+
+### 新增 / 重新上架：AR 雷暴 → Gemini 娘 · Chiffon（V4）
+
+- **新上架**：`gemini-ar-thunder-v4.zip`（供体 Chiffon · Gemini 4 Carbon，Addon 文件夹 `rx_ar_thunder_gemini_carbon`），替换 `models/rx_mio/lapupu/andersonrobotics/falcon_heavy.mdl`。
+- **旧包仍下架**：`gemini-ar-thunder-bodyform.zip` / `Gemini AR Heavy Optimized` 继续标记为次品、不提供下载，仅保留 `-Packs gemini-legacy -Uninstall` 一键清理。两版来源、文件夹名、文件名不同，互不覆盖。
+- **V4 说明**：沿用 V3 的指骨绑定、手部权重、前臂辅助骨与身高设置；将渲染骨改为父子链并以姿态插值跟随原骨旋转，修复物理驱动（倒地布娃娃）时肩、脊柱、膝被拉开的问题。四组联网样本最大局部位置偏差由 1.509～5.774 单位降至 0.001 以内，伸长超过 1 单位的网格边合计由 1,234 条降至 782 条。
+- **脚本更新**：`install-ar-packs.ps1` 支持 `-Packs gemini` 安装新包与 `-Packs gemini-legacy -Uninstall` 清理旧包；`verify-release.ps1` 校验在架四个 ZIP。
+
+### 当前在架包体（4 款）
+
+| 文件名 | 角色替换 | 版本说明 | 大小 | SHA-256 |
+| :--- | :--- | :--- | ---: | :--- |
+| `deepseek-ar-range.zip` | AR 急袭 → DeepSeek 大肥鱼 | 死亡布娃娃修正版 | 14.74 MB | `339a80a4b5748655c262e93c337b2d4e57c09ec251e989b13c1aee4cdcf41544` |
+| `gpt-ar-assault.zip` | AR 突击 → GPT 娘 | 死亡布娃娃修正版 | 18.77 MB | `8aa2fdf6011278f5db59fa5fdc17b1f2e2b489d31dba1ac4e38ad0bd5c24798d` |
+| `claude-ar-deadshot-v4.zip` | AR 死射 → Claude 娘 | V4 裙摆修正版 | 18.93 MB | `2253498d8a0093418a17d7da817e5086db809be3b1f9c6e605188bb02cc43ec4` |
+| `gemini-ar-thunder-v4.zip` | AR 雷暴（重装）→ Gemini 娘 · Chiffon | V4 布娃娃修正版 | 8.60 MB | `0abc172c2d8d4ced22925189b71e79d2cc3a55a9dae1b1b2ad03633dbed0788a` |
+
+### 已下架记录
+
+| 原文件名 | 角色替换 | 状态 | 说明 |
+| :--- | :--- | :--- | :--- |
+| ~~`gemini-ar-thunder-bodyform.zip`~~ | ~~AR 雷暴（重装）→ 旧 Gemini 娘~~ | **次品 · 已下架** | 2026-12-02 从 GitHub Release 删除；与新 V4 包无关，不建议继续使用 |
+
+### 校验与测试范围
+
+- 在架四个 ZIP 压缩包已通过归档完整性、模型文件组校验与跨包零路径冲突检查，随附 `SHA256SUMS.txt`。
+- Gemini V4 含隔离客户端冷启动挂载与联网布娃娃对照测试；所有动作与死亡布娃娃记录均来自本机 Garry's Mod 环境，RXSend / MIO 原服对局与尸体搜刮效果待服内复测。
+
+---
+
 ## [v1.0.0] - 2026-12-01（2026-12-02 下架更新）
 
 ### 2026-12-02 变更：下架 Gemini 娘美化包（标为次品）

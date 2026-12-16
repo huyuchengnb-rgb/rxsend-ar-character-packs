@@ -5,7 +5,8 @@
 .DESCRIPTION
     自动定位 Steam 下的 GarrysMod\garrysmod\addons 目录，支持从 GitHub Releases 下载或读取本地
     ZIP 包，自动核对 SHA-256、扫描同路径旧美化冲突，并按正确目录层级解压（避免多层嵌套）。
-    原 Gemini 娘（AR 雷暴）美化包已标为次品并从 GitHub 下架，本脚本已停止其安装，但保留卸载与检测支持。
+    在架包含急袭 DeepSeek、突击 GPT、死射 Claude 与雷暴 Gemini（Chiffon Gemini 4 Carbon V4）。
+    旧版雷暴次品包（Gemini AR Heavy Optimized）已下架，保留 -Packs gemini-legacy -Uninstall 清理支持。
 .EXAMPLE
     powershell -ExecutionPolicy Bypass -File .\scripts\install-ar-packs.ps1
 .EXAMPLE
@@ -15,7 +16,7 @@
 .EXAMPLE
     powershell -ExecutionPolicy Bypass -File .\scripts\install-ar-packs.ps1 -CheckConflicts
 .EXAMPLE
-    powershell -ExecutionPolicy Bypass -File .\scripts\install-ar-packs.ps1 -Packs gemini -Uninstall
+    powershell -ExecutionPolicy Bypass -File .\scripts\install-ar-packs.ps1 -Packs gemini,gemini-legacy -Uninstall
 #>
 
 [CmdletBinding()]
@@ -75,7 +76,16 @@ $Catalog = @(
     [PSCustomObject]@{
         Id          = "gemini"
         Role        = "AR 雷暴"
-        Name        = "Gemini 娘（次品 · 已下架）"
+        Name        = "Gemini 娘 · Chiffon Gemini 4 Carbon（V4 布娃娃修正版）"
+        Zip         = "gemini-ar-thunder-v4.zip"
+        AddonFolder = "rx_ar_thunder_gemini_carbon"
+        TargetMdl   = "models\rx_mio\lapupu\andersonrobotics\falcon_heavy.mdl"
+        Defective   = $false
+    },
+    [PSCustomObject]@{
+        Id          = "gemini-legacy"
+        Role        = "AR 雷暴（旧版）"
+        Name        = "旧 Gemini 娘（次品 · 已下架，仅支持清理）"
         Zip         = "gemini-ar-thunder-bodyform.zip"
         AddonFolder = "Gemini AR Heavy Optimized"
         TargetMdl   = "models\rx_mio\lapupu\andersonrobotics\falcon_heavy.mdl"
@@ -161,7 +171,12 @@ function Find-TargetConflicts([string]$AddonsPath, [object[]]$SelectedItems) {
             }
         }
     }
-    return $results
+    # 新旧两个 Gemini 条目共用同一目标模型路径，同一文件夹只保留最匹配的一条（本脚本当前目录优先，其次次品标记）
+    $deduped = @()
+    foreach ($group in ($results | Group-Object FullPath)) {
+        $deduped += ($group.Group | Sort-Object @{ Expression = { -not $_.IsCurrent } }, @{ Expression = { -not $_.IsDefective } } | Select-Object -First 1)
+    }
+    return $deduped
 }
 
 function Resolve-SelectedPacks([string[]]$RawPacks, [bool]$IsUninstallMode) {
@@ -178,7 +193,7 @@ function Resolve-SelectedPacks([string[]]$RawPacks, [bool]$IsUninstallMode) {
         if ($IsUninstallMode) {
             Write-Host "请选择要卸载的美化包：" -ForegroundColor Cyan
         } else {
-            Write-Host "请选择要安装的在架美化包（Gemini 娘 AR 雷暴已标为次品下架）：" -ForegroundColor Cyan
+            Write-Host "请选择要安装的美化包：" -ForegroundColor Cyan
         }
         for ($i = 0; $i -lt $menuList.Count; $i++) {
             Write-Host ("  [{0}] {1} -> {2}" -f ($i + 1), $menuList[$i].Role, $menuList[$i].Name)
@@ -210,10 +225,10 @@ function Resolve-SelectedPacks([string[]]$RawPacks, [bool]$IsUninstallMode) {
         }
         $match = $Catalog | Where-Object { $_.Id -eq $norm } | Select-Object -First 1
         if ($null -eq $match) {
-            throw "未知的美化包标识：$t（在架可选：deepseek, gpt, claude, all；卸载额外支持 gemini）"
+            throw "未知的美化包标识：$t（在架可选：deepseek, gpt, claude, gemini, all；卸载额外支持 gemini-legacy）"
         }
         if ((-not $IsUninstallMode) -and $match.Defective) {
-            throw "$($match.Role) -> $($match.Name) 已被标为次品并从 GitHub 下架，无法安装。如需卸载此前安装的版本，请附加 -Uninstall。"
+            throw "$($match.Role) -> $($match.Name) 已被标为次品并从 GitHub 下架，无法安装（新版 Gemini 请使用 -Packs gemini）。如需清理旧版文件夹，请附加 -Packs gemini-legacy -Uninstall。"
         }
         if ($seenIds.Add($match.Id)) { $selected += $match }
     }
