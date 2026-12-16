@@ -8,14 +8,14 @@
 
 ## 选一个角色下载
 
-点击表中的 **下载 ZIP** 即可获取模型。[v1.1.0 全部文件](https://github.com/huyuchengnb-rgb/rxsend-ar-character-packs/releases/tag/v1.1.0) 共约 61 MiB，另附 [SHA-256 校验清单](https://github.com/huyuchengnb-rgb/rxsend-ar-character-packs/releases/download/v1.1.0/SHA256SUMS.txt)。
+点击表中的 **下载 ZIP** 即可获取模型。[v1.1.1 全部文件](https://github.com/huyuchengnb-rgb/rxsend-ar-character-packs/releases/tag/v1.1.1) 共约 61 MiB，另附 [SHA-256 校验清单](https://github.com/huyuchengnb-rgb/rxsend-ar-character-packs/releases/download/v1.1.1/SHA256SUMS.txt)。
 
-| 原角色 | 替换外观 | 适配重点 | v1.1.0 下载 |
+| 原角色 | 替换外观 | 适配重点 | v1.1.1 下载 |
 | :--- | :--- | :--- | ---: |
-| AR 急袭 | [DeepSeek 大肥鱼](docs/gallery.md#deepseek) | 修正倒地时的关节拉伸 | [下载 ZIP · 14.7 MiB](https://github.com/huyuchengnb-rgb/rxsend-ar-character-packs/releases/download/v1.1.0/deepseek-ar-range.zip) |
-| AR 突击 | [GPT 娘](docs/gallery.md#gpt) | 调整死亡姿态和裙摆根部 | [下载 ZIP · 18.8 MiB](https://github.com/huyuchengnb-rgb/rxsend-ar-character-packs/releases/download/v1.1.0/gpt-ar-assault.zip) |
-| AR 死射 | [Claude 娘](docs/gallery.md#claude) | 恢复面部表情，调整蹲跪时的裙摆 | [下载 ZIP · 18.9 MiB](https://github.com/huyuchengnb-rgb/rxsend-ar-character-packs/releases/download/v1.1.0/claude-ar-deadshot-v4.zip) |
-| AR 雷暴 | [Gemini 娘 · Chiffon](docs/gallery.md#gemini) | V4 保留身高和手型，修正死亡后肩颈及四肢错位 | [下载 ZIP · 8.6 MiB](https://github.com/huyuchengnb-rgb/rxsend-ar-character-packs/releases/download/v1.1.0/gemini-ar-thunder-v4.zip) |
+| AR 急袭 | [DeepSeek 大肥鱼](docs/gallery.md#deepseek) | 修正倒地时的关节拉伸 | [下载 ZIP · 14.7 MiB](https://github.com/huyuchengnb-rgb/rxsend-ar-character-packs/releases/download/v1.1.1/deepseek-ar-range.zip) |
+| AR 突击 | [GPT 娘](docs/gallery.md#gpt) | 调整死亡姿态和裙摆根部 | [下载 ZIP · 18.8 MiB](https://github.com/huyuchengnb-rgb/rxsend-ar-character-packs/releases/download/v1.1.1/gpt-ar-assault.zip) |
+| AR 死射 | [Claude 娘](docs/gallery.md#claude) | V5 修复脚踝内折，保留蹲跪裙摆调整 | [下载 ZIP · 18.9 MiB](https://github.com/huyuchengnb-rgb/rxsend-ar-character-packs/releases/download/v1.1.1/claude-ar-deadshot-v5.zip) |
+| AR 雷暴 | [Gemini 娘 · Chiffon](docs/gallery.md#gemini) | V4 保留身高和手型，修正死亡后肩颈及四肢错位 | [下载 ZIP · 8.6 MiB](https://github.com/huyuchengnb-rgb/rxsend-ar-character-packs/releases/download/v1.1.1/gemini-ar-thunder-v4.zip) |
 
 ## 安装指南
 
@@ -28,4 +28,4 @@
 > [!NOTE]
 > 四包已在本地检查，178 条模型及材质路径互不重复。其他插件仍可能覆盖同一路径。联机测试使用本地服务端，RXSend / MIO 正式服表现仍待验证。极端姿势下长发和衣裙可能穿插。
 
-[模型没生效、出现紫黑格或动作异常？](docs/install.md#troubleshooting)　·　[查看雷暴 V4 倒地对照](docs/gallery.md#ragdoll)
+[死射 V5 脚踝对照](docs/gallery.md#ankles)　·　[模型没生效、出现紫黑格或动作异常？](docs/install.md#troubleshooting)　·　[查看雷暴 V4 倒地对照](docs/gallery.md#ragdoll)

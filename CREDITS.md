@@ -32,7 +32,7 @@
 - [Steam Workshop #3843323597](https://steamcommunity.com/sharedfiles/filedetails/?id=3843323597)
 - [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/)（署名-非商业性使用）
 
-`falcon_elite.mdl`　RXSend 动作/死亡适配、原模比例与 2,082 个面部三角面及 30 表情恢复、G7 双手握持修正、70 骨骼编号恢复、V4 深蹲/跪地裙骨姿态调整
+`falcon_elite.mdl`　RXSend 动作/死亡适配、原模比例与 2,082 个面部三角面及 30 表情恢复、G7 双手握持修正、70 骨骼编号恢复、V4 深蹲/跪地裙骨姿态调整、V5 双腿骨轴与靴子绑定修正
 
 ### Gemini 娘 · Chiffon · AR 雷暴
 

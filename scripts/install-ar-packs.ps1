@@ -234,6 +234,7 @@ try {
         $hashes = $null
         if ($SkipVerify) { Write-Warning '已跳过 SHA-256，仍会检查包内结构。' }
         else { $hashes = Read-PackHashes (Get-PackFile 'SHA256SUMS.txt') }
+        if ($selected.Id -contains 'claude') { Select-ClaudeArchive $Tag $LocalDir $hashes }
         $owners = @{}
         foreach ($item in $selected) {
             Read-PackArchive -Pack $item -ZipPath (Get-PackFile $item.Zip) -Hashes $hashes -Owners $owners -Stage $stage

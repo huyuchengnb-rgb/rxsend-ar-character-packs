@@ -36,6 +36,8 @@ garrysmod/
 
 [下载仓库 ZIP](https://github.com/huyuchengnb-rgb/rxsend-ar-character-packs/archive/refs/heads/main.zip)，解压后在含有 `README.md` 和 `scripts` 的目录中打开 PowerShell。请将 `scripts` 内的三个脚本放在一起。支持 Windows PowerShell 5.1 和 PowerShell 7。
 
+旧版工具使用 V4 文件名。升级死射时请重新下载工具，或手动替换整个插件目录。需要回退时，可使用新版安装脚本并指定 `-Packs claude -Tag v1.1.0`。
+
 ### 先看安装位置
 
 ```powershell
@@ -47,7 +49,7 @@ garrysmod/
 
 ### 按需安装
 
-以下命令任选其一。默认下载最新发行包，指定 `-Tag v1.1.0` 可使用固定版本。
+以下命令任选其一。默认下载最新发行包，指定 `-Tag v1.1.1` 可使用固定版本。
 
 ```powershell
 # 交互选择
@@ -64,7 +66,7 @@ garrysmod/
 
 ### 下载后离线安装
 
-将选中的 ZIP 和[同版本的 SHA256SUMS.txt](https://github.com/huyuchengnb-rgb/rxsend-ar-character-packs/releases/download/v1.1.0/SHA256SUMS.txt) 放进同一目录。以下示例仅检查并安装雷暴。校验全部四包时省略 `-Packs gemini`，安装全部四包时使用 `-Packs all`。
+将选中的 ZIP 和[同版本的 SHA256SUMS.txt](https://github.com/huyuchengnb-rgb/rxsend-ar-character-packs/releases/download/v1.1.1/SHA256SUMS.txt) 放进同一目录。以下示例仅检查并安装雷暴。校验全部四包时省略 `-Packs gemini`，安装全部四包时使用 `-Packs all`。
 
 ```powershell
 .\scripts\verify-release.ps1 -Dir 'D:\Downloads\AR' -Packs gemini

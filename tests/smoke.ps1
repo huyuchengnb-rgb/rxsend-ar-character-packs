@@ -71,6 +71,13 @@ try {
     & $install @menu -Uninstall
     Assert-PackResult (-not (Test-Path $dest)) '卸载失败'
     Assert-PackResult (@(Get-ChildItem $addons).Count -eq 3) '影响其他包'
+    $claude = $ActiveCatalog | Where-Object Id -eq 'claude'
+    Assert-PackResult ($claude.Zip -eq 'claude-ar-deadshot-v5.zip') '默认文件名必须为 V5'
+    Select-ClaudeArchive 'v1.1.0' '' $null
+    Assert-PackResult ($claude.Zip -eq 'claude-ar-deadshot-v4.zip') '旧版回退选择失败'
+    New-PackFixture $claude | Set-Content $sums -Encoding ascii
+    & $verify -Dir $work -Packs claude
+    & $install -Packs claude -LocalDir $work -AddonsDir $addons
     Write-Host 'PASS'
 } finally {
     $folder = Get-Item -LiteralPath $work

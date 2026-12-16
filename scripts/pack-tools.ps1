@@ -27,8 +27,8 @@ $Catalog = @(
     [PSCustomObject]@{
         Id          = "claude"
         Role        = "AR 死射"
-        Name        = "Claude 娘（V4 裙摆修正版）"
-        Zip         = "claude-ar-deadshot-v4.zip"
+        Name        = "Claude 娘（V5 脚踝修正版）"
+        Zip         = "claude-ar-deadshot-v5.zip"
         AddonFolder = "ar死射（不是区）Claude娘模型替换"
         TargetMdl   = "models\rx_mio\lapupu\andersonrobotics\falcon_elite.mdl"
         Include     = "models/rxsend_claude_deadshot/native_ratios_r2.mdl"
@@ -59,6 +59,19 @@ $ActiveCatalog = @($Catalog | Where-Object { -not $_.Legacy })
 
 
 $RequiredExts = @('.mdl', '.vvd', '.dx90.vtx', '.dx80.vtx', '.phy')
+
+# 旧发行版仍使用原文件名。离线时以同目录清单为准。
+function Select-ClaudeArchive([string]$ReleaseTag, [string]$Folder, [hashtable]$Digests) {
+    $pack = $ActiveCatalog | Where-Object Id -eq 'claude'
+    $old = 'claude-ar-deadshot-v4.zip'
+    if ($Folder) {
+        if ($null -ne $Digests) {
+            if ($Digests.ContainsKey($old) -and -not $Digests.ContainsKey($pack.Zip)) { $pack.Zip = $old }
+        } elseif ((Test-Path -LiteralPath (Join-Path $Folder $old)) -and
+                  -not (Test-Path -LiteralPath (Join-Path $Folder $pack.Zip))) { $pack.Zip = $old }
+    } elseif ($ReleaseTag -in @('v1.0.0','v1.1.0')) { $pack.Zip = $old }
+    if ($pack.Zip -eq $old) { Write-Warning '已选择旧版 Claude V4，不含 V5 脚踝修正。' }
+}
 
 function Read-PackHashes([string]$File) {
     $hashes = @{}
