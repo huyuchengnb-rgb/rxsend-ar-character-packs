@@ -4,6 +4,14 @@
 
 ---
 
+## 2026-12-16 · 仓库与安装工具更新
+
+- 首页提供四款独立下载，[角色图鉴](docs/gallery.md)新增游戏内正背面预览和雷暴 V3、V4 倒地对照。
+- [Windows 工具](docs/install.md#windows)支持按角色校验，检查缺失的校验记录和残留的物理文件。更新或卸载会备份旧目录，安装中断时尝试恢复。
+- 安装与校验脚本共用 `pack-tools.ps1`，请一并下载整个 `scripts` 文件夹。新增 Windows PowerShell 5.1 和 PowerShell 7 自动测试。
+
+本次更新保留 v1.1.0 的四个模型 ZIP 和校验清单。
+
 ## [v1.1.0] - 2026-12-16
 
 ### 新增 / 重新上架：AR 雷暴 → Gemini 娘 · Chiffon（V4）

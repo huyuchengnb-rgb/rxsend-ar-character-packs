@@ -1,4 +1,4 @@
-name: 模型与游戏内异常反馈
+name: 模型或安装问题
 description: 反馈美化包安装冲突、动作错位、死亡布娃娃异常、贴图紫黑格或服内表现问题
 title: "[Bug]: "
 labels: ["bug"]
@@ -17,7 +17,7 @@ body:
         - AR 突击 · GPT 娘 (gpt-ar-assault.zip)
         - AR 死射 · Claude 娘 (claude-ar-deadshot-v4.zip)
         - AR 雷暴 · Gemini 娘 · Chiffon (gemini-ar-thunder-v4.zip)
-        - 旧版 AR 雷暴 Gemini 次品包（已下架，仅清理）
+        - 旧版 AR 雷暴 Gemini（已下架，仅清理）
         - 多个美化包 / 安装脚本问题
     validations:
       required: true
@@ -27,9 +27,18 @@ body:
     attributes:
       label: 发布版本
       placeholder: 例如 v1.1.0
-      value: v1.1.0
     validations:
       required: true
+
+  - type: dropdown
+    id: install_method
+    attributes:
+      label: 安装方式
+      options:
+        - 手动解压
+        - Windows 脚本在线下载
+        - Windows 脚本离线安装
+        - 其他或尚未安装
 
   - type: dropdown
     id: environment
@@ -50,6 +59,7 @@ body:
         - label: 模型未生效（仍显示原版 AR 机器人）
         - label: 紫黑格贴图 / ERROR 模型
         - label: 站立、移动、下蹲或持枪动作错位 / 穿模
+        - label: 第三人称手指或手腕变形
         - label: 死亡布娃娃（尸体）拉伸、折叠或接缝异常
         - label: 尸体搜刮、视角或光照异常
         - label: 安装脚本报错
@@ -58,7 +68,7 @@ body:
     id: description
     attributes:
       label: 详细描述与复现步骤
-      description: 请说明使用的武器、动作（站立/蹲下/换弹/死亡）、复现频率，并尽量粘贴游戏内截图。
+      description: 请说明当时的动作、复现频率并附截图。脚本问题请附命令和报错，遮挡个人信息。
       placeholder: 例如：在 RXSend 服务器扮演 AR 死射，手持某武器下蹲时出现……
     validations:
       required: true
