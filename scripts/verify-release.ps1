@@ -24,10 +24,10 @@ if (-not $SumsFile) { $SumsFile = Join-Path $Dir 'SHA256SUMS.txt' }
 $hashes = $null
 if ($SkipHash) { Write-Warning '仅检查目录和路径，已跳过 SHA-256。' }
 else { $hashes = Read-PackHashes $SumsFile }
-if ($ids -contains 'all' -or $ids -contains 'claude') { Select-ClaudeArchive '' $Dir $hashes }
 $owners = @{}
 foreach ($pack in $ActiveCatalog) {
     if ($ids -contains 'all' -or $ids -contains $pack.Id) {
+        Select-PackArchive $pack '' $Dir $hashes
         Read-PackArchive -Pack $pack -ZipPath (Join-Path $Dir $pack.Zip) -Hashes $hashes -Owners $owners
     }
 }

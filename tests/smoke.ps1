@@ -73,11 +73,28 @@ try {
     Assert-PackResult (@(Get-ChildItem $addons).Count -eq 3) '影响其他包'
     $claude = $ActiveCatalog | Where-Object Id -eq 'claude'
     Assert-PackResult ($claude.Zip -eq 'claude-ar-deadshot-v5.zip') '默认文件名必须为 V5'
-    Select-ClaudeArchive 'v1.1.0' '' $null
+    Select-PackArchive $claude 'v1.1.1' '' $null
+    Assert-PackResult ($claude.Zip -eq 'claude-ar-deadshot-v5.zip') 'v1.1.1 死射应为 V5'
+    Select-PackArchive $claude 'v1.1.0' '' $null
     Assert-PackResult ($claude.Zip -eq 'claude-ar-deadshot-v4.zip') '旧版回退选择失败'
     New-PackFixture $claude | Set-Content $sums -Encoding ascii
     & $verify -Dir $work -Packs claude
     & $install -Packs claude -LocalDir $work -AddonsDir $addons
+    foreach ($tag in @('latest','v1.1.2','v1.1.1','v1.1.0')) {
+        $testPack = $gemini.PSObject.Copy()
+        Select-PackArchive $testPack $tag '' $null
+        $expected = if ($tag -in @('latest','v1.1.2')) { 'v5' } else { 'v4' }
+        Assert-PackResult ($testPack.Zip -eq "gemini-ar-thunder-$expected.zip") "雷暴 $tag 版本错误"
+    }
+    Assert-Rejected { Select-PackArchive $gemini 'v1.0.0' '' $null } '未提供雷暴'
+    # 两版 ZIP 同时存在时按离线清单选择，避免残留文件干扰。
+    $oldGemini = $gemini.PSObject.Copy()
+    Select-PackArchive $oldGemini 'v1.1.1' '' $null
+    New-PackFixture $oldGemini | Set-Content $sums -Encoding ascii
+    & $verify -Dir $work -Packs gemini
+    & $install @menu
+    $rows[3] | Set-Content $sums -Encoding ascii
+    & $verify -Dir $work -Packs gemini
     Write-Host 'PASS'
 } finally {
     $folder = Get-Item -LiteralPath $work

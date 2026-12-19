@@ -5,7 +5,7 @@
 .DESCRIPTION
     自动定位 Steam 下的 GarrysMod\garrysmod\addons 目录，支持从 GitHub Releases 下载或读取本地
     ZIP 包，自动核对 SHA-256、扫描同路径旧美化冲突，并按正确目录层级解压（避免多层嵌套）。
-    在架包含急袭 DeepSeek、突击 GPT、死射 Claude 与雷暴 Gemini（Chiffon Gemini 4 Carbon V4）。
+    在架包含急袭 DeepSeek、突击 GPT、死射 Claude 与雷暴 Gemini（Chiffon Gemini 4 Carbon V5）。
     旧版雷暴包（Gemini AR Heavy Optimized）已下架，保留 -Packs gemini-legacy -Uninstall 清理支持。
 .EXAMPLE
     powershell -ExecutionPolicy Bypass -File .\scripts\install-ar-packs.ps1
@@ -234,9 +234,9 @@ try {
         $hashes = $null
         if ($SkipVerify) { Write-Warning '已跳过 SHA-256，仍会检查包内结构。' }
         else { $hashes = Read-PackHashes (Get-PackFile 'SHA256SUMS.txt') }
-        if ($selected.Id -contains 'claude') { Select-ClaudeArchive $Tag $LocalDir $hashes }
         $owners = @{}
         foreach ($item in $selected) {
+            Select-PackArchive $item $Tag $LocalDir $hashes
             Read-PackArchive -Pack $item -ZipPath (Get-PackFile $item.Zip) -Hashes $hashes -Owners $owners -Stage $stage
         }
     }

@@ -37,8 +37,8 @@ $Catalog = @(
     [PSCustomObject]@{
         Id          = "gemini"
         Role        = "AR 雷暴"
-        Name        = "Gemini 娘 · Chiffon Gemini 4 Carbon（V4 布娃娃修正版）"
-        Zip         = "gemini-ar-thunder-v4.zip"
+        Name        = "Gemini 娘 · Chiffon Gemini 4 Carbon（V5 第一人称修正版）"
+        Zip         = "gemini-ar-thunder-v5.zip"
         AddonFolder = "rx_ar_thunder_gemini_carbon"
         TargetMdl   = "models\rx_mio\lapupu\andersonrobotics\falcon_heavy.mdl"
         Include     = "models/rx_thunder_carbon/native_v4.mdl"
@@ -61,16 +61,33 @@ $ActiveCatalog = @($Catalog | Where-Object { -not $_.Legacy })
 $RequiredExts = @('.mdl', '.vvd', '.dx90.vtx', '.dx80.vtx', '.phy')
 
 # 旧发行版仍使用原文件名。离线时以同目录清单为准。
-function Select-ClaudeArchive([string]$ReleaseTag, [string]$Folder, [hashtable]$Digests) {
-    $pack = $ActiveCatalog | Where-Object Id -eq 'claude'
-    $old = 'claude-ar-deadshot-v4.zip'
+function Select-PackArchive($Pack, [string]$ReleaseTag, [string]$Folder, [hashtable]$Digests) {
+    switch ($Pack.Id) {
+        'claude' {
+            $old = 'claude-ar-deadshot-v4.zip'
+            $oldTags = @('v1.0.0','v1.1.0')
+            $fix = '脚踝修正'
+        }
+        'gemini' {
+            $old = 'gemini-ar-thunder-v4.zip'
+            $oldTags = @('v1.1.0','v1.1.1')
+            $fix = '第一人称手臂修正'
+            if (-not $Folder -and $ReleaseTag -eq 'v1.0.0') { throw 'v1.0.0 未提供雷暴，请选 v1.1.0 或更新版本。' }
+        }
+        default { return }
+    }
     if ($Folder) {
         if ($null -ne $Digests) {
-            if ($Digests.ContainsKey($old) -and -not $Digests.ContainsKey($pack.Zip)) { $pack.Zip = $old }
-        } elseif ((Test-Path -LiteralPath (Join-Path $Folder $old)) -and
-                  -not (Test-Path -LiteralPath (Join-Path $Folder $pack.Zip))) { $pack.Zip = $old }
-    } elseif ($ReleaseTag -in @('v1.0.0','v1.1.0')) { $pack.Zip = $old }
-    if ($pack.Zip -eq $old) { Write-Warning '已选择旧版 Claude V4，不含 V5 脚踝修正。' }
+            $useOld = $Digests.ContainsKey($old) -and -not $Digests.ContainsKey($Pack.Zip)
+        } else {
+            $useOld = (Test-Path -LiteralPath (Join-Path $Folder $old)) -and
+                      -not (Test-Path -LiteralPath (Join-Path $Folder $Pack.Zip))
+        }
+    } else { $useOld = $ReleaseTag -in $oldTags }
+    if ($useOld) {
+        $Pack.Zip = $old
+        Write-Warning "已选择 $($Pack.Role) V4，不含 V5 $fix。"
+    }
 }
 
 function Read-PackHashes([string]$File) {

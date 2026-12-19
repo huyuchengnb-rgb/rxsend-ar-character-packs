@@ -30,13 +30,17 @@ garrysmod/
 
 手动更新时先把旧目录移出 addons，保留一份备份。移除新版后可将旧目录放回。旧版雷暴 `Gemini AR Heavy Optimized` 与当前雷暴使用相同的模型路径，即使目录名称不同也会冲突。
 
+### 雷暴 V5 升级
+
+从 v1.1.1 升级只需更换雷暴。若曾单独装过 `rx_gemini_firstperson`，请手动移出该补丁。V5 只修改角色模型，可以继续使用信浓手模和“看到你的双腿”。配套动作文件 `models/rx_thunder_carbon/native_v4.mdl` 沿用旧文件名，内容已更新，请随包一起替换。
+
 <a id="windows"></a>
 
 ## Windows 工具
 
 [下载仓库 ZIP](https://github.com/huyuchengnb-rgb/rxsend-ar-character-packs/archive/refs/heads/main.zip)，解压后在含有 `README.md` 和 `scripts` 的目录中打开 PowerShell。请将 `scripts` 内的三个脚本放在一起。支持 Windows PowerShell 5.1 和 PowerShell 7。
 
-旧版工具使用 V4 文件名。升级死射时请重新下载工具，或手动替换整个插件目录。需要回退时，可使用新版安装脚本并指定 `-Packs claude -Tag v1.1.0`。
+旧工具可能仍在查找 V4 文件名。升级雷暴或死射前请重新下载工具，或手动替换整个插件目录。用新版安装脚本回退雷暴 V4 时指定 `-Packs gemini -Tag v1.1.1`，回退死射 V4 时指定 `-Packs claude -Tag v1.1.0`。
 
 ### 先看安装位置
 
@@ -49,7 +53,7 @@ garrysmod/
 
 ### 按需安装
 
-以下命令任选其一。默认下载最新发行包，指定 `-Tag v1.1.1` 可使用固定版本。
+以下命令任选其一。默认下载最新发行包，指定 `-Tag v1.1.2` 可使用固定版本。
 
 ```powershell
 # 交互选择
@@ -66,7 +70,7 @@ garrysmod/
 
 ### 下载后离线安装
 
-将选中的 ZIP 和[同版本的 SHA256SUMS.txt](https://github.com/huyuchengnb-rgb/rxsend-ar-character-packs/releases/download/v1.1.1/SHA256SUMS.txt) 放进同一目录。以下示例仅检查并安装雷暴。校验全部四包时省略 `-Packs gemini`，安装全部四包时使用 `-Packs all`。
+将选中的 ZIP 和[同版本的 SHA256SUMS.txt](https://github.com/huyuchengnb-rgb/rxsend-ar-character-packs/releases/download/v1.1.2/SHA256SUMS.txt) 放进同一目录。以下示例仅检查并安装雷暴。校验全部四包时省略 `-Packs gemini`，安装全部四包时使用 `-Packs all`。
 
 ```powershell
 .\scripts\verify-release.ps1 -Dir 'D:\Downloads\AR' -Packs gemini
@@ -94,6 +98,7 @@ garrysmod/
 | 仍是原版角色 | 完整重启游戏。检查 `addons/角色文件夹/models` 是否多套了一层，并排查同路径的旧 GMA。 |
 | 出现紫黑格、ERROR 或 T 姿势 | 确认依赖已下载，检查 `materials`、`models` 和包内专属动作文件是否完整。 |
 | 校验失败 | 从同一版本重新下载 ZIP 和清单。下载 GitHub 的 Source code 不会得到模型包。 |
+| 雷暴低头时仍多出一双手 | [对照持枪与换弹画面](gallery.md#firstperson)，确认 V5 整包已替换，并记录服务器、武器、姿态和触发动作。不同的双腿绘制方式可能影响修正。 |
 | 只有死亡后出现拉伸 | 检查同路径的旧 PHY 是否残留。记录死亡前动作、刚倒地和稳定后的画面。 |
 | 在线下载中断 | 用浏览器下载发行文件和校验清单，再用离线安装命令。 |
 

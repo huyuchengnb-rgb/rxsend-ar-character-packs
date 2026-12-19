@@ -42,7 +42,7 @@
 - 共享材质 [Steam Workshop #3851726185](https://steamcommunity.com/sharedfiles/filedetails/?id=3851726185) · 配套 Zoey 网格 [Steam Workshop #3851731778](https://steamcommunity.com/sharedfiles/filedetails/?id=3851731778)
 - 遵循 Steam 工坊原始发布条款（页面未明确标注公开再分发许可）
 
-`falcon_heavy.mdl`　AR 雷暴第三人称适配、70 根 RX 骨与 15 物理体保留、指骨绑定与手部权重修正、V4 渲染骨父子链姿态插值修正
+`falcon_heavy.mdl`　AR 雷暴第三人称适配、70 根 RX 骨与 15 物理体保留、指骨绑定与手部权重修正、V4 渲染骨父子链姿态插值修正、V5 第一人称身体副本手臂重叠修正
 
 ### 旧版 Gemini 娘（已下架） · AR 雷暴
 
@@ -50,7 +50,7 @@
 - [GitHub: ai-girls-3d](https://github.com/ningfangtianwai-pixel/ai-girls-3d)
 - [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)（署名）
 
-`falcon_heavy.mdl`　仅保留旧版署名记录。当前雷暴 V4 使用上方列出的 Chiffon 模型。
+`falcon_heavy.mdl`　仅保留旧版署名记录。当前雷暴 V5 使用上方列出的 Chiffon 模型。
 
 ## 运行依赖资源
 

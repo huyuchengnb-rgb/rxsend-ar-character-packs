@@ -16,7 +16,7 @@ body:
         - AR 急袭 · DeepSeek 大肥鱼 (deepseek-ar-range.zip)
         - AR 突击 · GPT 娘 (gpt-ar-assault.zip)
         - AR 死射 · Claude 娘 (claude-ar-deadshot-v5.zip)
-        - AR 雷暴 · Gemini 娘 · Chiffon (gemini-ar-thunder-v4.zip)
+        - AR 雷暴 · Gemini 娘 · Chiffon (gemini-ar-thunder-v5.zip)
         - 旧版 AR 雷暴 Gemini（已下架，仅清理）
         - 多个美化包 / 安装脚本问题
     validations:
@@ -26,7 +26,7 @@ body:
     id: release_version
     attributes:
       label: 发布版本
-      placeholder: 例如 v1.1.1
+      placeholder: 例如 v1.1.2
     validations:
       required: true
 

@@ -2,7 +2,7 @@
 
 # 角色图鉴
 
-以下图片用 v1.1.1 的四个发布包在 Garry’s Mod 中拍摄。每组左侧为正面，右侧为背面或侧后方。镜头按角色单独调整，身高请以游戏中同一地面的对照为准。
+全身图均为 Garry’s Mod 实拍，左侧为正面，右侧为背面或侧后方。雷暴全身图沿用 V4，第一人称对照使用 V4 和 V5。镜头按角色单独调整，身高请以游戏中同一地面的对照为准。
 
 [急袭](#deepseek)　/　[突击](#gpt)　/　[死射](#claude)　/　[雷暴](#gemini)
 
@@ -14,7 +14,7 @@
 
 适配急袭角色的骨骼与动作，修正切换到死亡布娃娃时的拉伸。
 
-[下载急袭](https://github.com/huyuchengnb-rgb/rxsend-ar-character-packs/releases/download/v1.1.1/deepseek-ar-range.zip)　·　安装目录 `deepseek娘替换ar急袭`
+[下载急袭](https://github.com/huyuchengnb-rgb/rxsend-ar-character-packs/releases/download/v1.1.2/deepseek-ar-range.zip)　·　安装目录 `deepseek娘替换ar急袭`
 
 <a id="gpt"></a>
 
@@ -24,7 +24,7 @@
 
 保留原版 15 个物理体，重新对齐死亡时的渲染关节。裙摆根部固定在初始姿态，裙摆仍能小幅摆动。倒地贴地时可能发生穿插。
 
-[下载突击](https://github.com/huyuchengnb-rgb/rxsend-ar-character-packs/releases/download/v1.1.1/gpt-ar-assault.zip)　·　安装目录 `gpt娘替换AR突击`
+[下载突击](https://github.com/huyuchengnb-rgb/rxsend-ar-character-packs/releases/download/v1.1.2/gpt-ar-assault.zip)　·　安装目录 `gpt娘替换AR突击`
 
 <a id="claude"></a>
 
@@ -34,7 +34,7 @@
 
 恢复原模型的肩宽、躯干和腿长，补回 2,082 个面部三角面及 30 个表情。保留 70 个原骨骼编号与 17 个物理体，调整第三人称手部姿态和死亡时的关节接缝。V5 保留 V4 的蹲跪裙摆调整，重新对齐双腿和短靴。
 
-[下载死射](https://github.com/huyuchengnb-rgb/rxsend-ar-character-packs/releases/download/v1.1.1/claude-ar-deadshot-v5.zip)　·　安装目录 `ar死射（不是区）Claude娘模型替换`
+[下载死射](https://github.com/huyuchengnb-rgb/rxsend-ar-character-packs/releases/download/v1.1.2/claude-ar-deadshot-v5.zip)　·　安装目录 `ar死射（不是区）Claude娘模型替换`
 
 <a id="ankles"></a>
 
@@ -54,13 +54,31 @@ V4 的膝盖和脚踝绑定点偏离游戏动作使用的骨轴。V5 保留大�
 
 <a id="gemini"></a>
 
-## 04　雷暴 · Gemini 娘 V4
+## 04　雷暴 · Gemini 娘 V5
 
 ![雷暴的正面和侧后方，猫耳、异色瞳和双侧飘带](../assets/heavy.jpg)
 
-Chiffon · Gemini 4 Carbon 保留 70 根 RX 原骨的名称与层级、5,620 个动作编号、21 个姿态参数和 15 个物理体。V4 延续 V3 的手指绑定、腕部辅助骨与身高设置。解压时请保留 `models/rx_thunder_carbon/native_v4.mdl`。
+Chiffon · Gemini 4 Carbon 保留 70 根 RX 原骨的名称与层级、5,620 个动作编号、21 个姿态参数和 15 个物理体。V5 保留原有身高、手指绑定、腕部辅助骨和 V4 的倒地修正。`models/rx_thunder_carbon/native_v4.mdl` 已更新，安装时请使用同包文件。
 
-[下载雷暴](https://github.com/huyuchengnb-rgb/rxsend-ar-character-packs/releases/download/v1.1.1/gemini-ar-thunder-v4.zip)　·　安装目录 `rx_ar_thunder_gemini_carbon`
+[下载雷暴](https://github.com/huyuchengnb-rgb/rxsend-ar-character-packs/releases/download/v1.1.2/gemini-ar-thunder-v5.zip)　·　安装目录 `rx_ar_thunder_gemini_carbon`
+
+<a id="firstperson"></a>
+
+### 雷暴第一人称对照
+
+两图均为左侧 V4、右侧 V5。注意枪身左侧多出的一只手和紫色衣袖。两版都启用了双腿显示，武器使用独立的信浓手模。
+
+**M600 持枪**
+
+![持枪时 V4 多出一只抬起的手，V5 只显示握枪手模](../assets/thunder-hold.jpg)
+
+**M600 换弹**
+
+![换弹时 V5 保留信浓手套和雷暴双腿，移除了 V4 多出的手臂](../assets/thunder-reload.jpg)
+
+绘制第一人称双腿时，游戏会复制人物身体并移动上身骨骼。V4 的手臂由另一组骨骼驱动，仍会出现在镜头里。V5 通过模型内部约束识别这组位移，把副本的手臂移出视野。包内不含 Lua，也不包含图中的信浓手模。
+
+本地 GMod 对照了 13 组姿态。M600 持枪和换弹时，信浓手模的 45 根受检骨骼均与原来一致，死射对照也未见变化。第三人称逐动作采样了 5,621 个序列，每个序列取一个时间点。另测了 78 组联网动作样本、四组布娃娃和玩家死亡初期及稳定后的状态。正式服若采用不同的骨骼位移，修正可能不会触发。
 
 <a id="ragdoll"></a>
 
